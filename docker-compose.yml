@@ -3,6 +3,7 @@ services:
     image: postgres:16-alpine
     container_name: cab_postgres
     restart: unless-stopped
+    user: "1000:100"
     mem_limit: 1g
     environment:
       POSTGRES_USER: cab
@@ -11,7 +12,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set (see .env.example)}
       POSTGRES_DB: cab
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - /srv/nas/Services/cardsagainstbhayanak/postgres:/var/lib/postgresql/data
     logging:
       driver: json-file
       options: { max-size: '10m', max-file: '3' }
@@ -105,10 +106,4 @@ services:
       retries: 5
 
 volumes:
-  postgres_data:
-    driver: local
-    driver_opts:
-      type: cifs
-      o: 'username=${CIFS_USERNAME},password=${CIFS_PASSWORD},uid=70,gid=70,file_mode=0700,dir_mode=0700,iocharset=utf8'
-      device: '//10.1.1.195/weyland/Services/cardsagainstbhayanak/postgres'
   redis_data:
