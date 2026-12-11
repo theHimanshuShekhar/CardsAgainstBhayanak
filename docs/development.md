@@ -216,6 +216,6 @@ The disposable integration drill runs with `CAB_MIGRATION_TEST_URL=postgres://ca
 
 ## Database storage and disaster recovery
 
-The checked-in PostgreSQL volume uses deployment-specific SMB/CIFS storage; its durability is unverified. See [storage assessment, supported local-volume configuration, reversible cutover and recovery drill](operations/database-recovery.md) before changing volumes. Run `pnpm test:storage` for the isolated Docker crash/backup/restore drill.
+Production PostgreSQL now uses an NFS bind at `/srv/nas/Services/cardsagainstbhayanak/postgres`, with the container running as `1000:100`. The CIFS storage assessment and recovery procedure are in [database-recovery.md](operations/database-recovery.md); the CIFS-specific details there are historical. Run `pnpm test:storage` for the isolated Docker crash/backup/restore drill.
 
 Rich previews and public HTTPS origin configuration: [share preview deployment guide](operations/share-previews.md).

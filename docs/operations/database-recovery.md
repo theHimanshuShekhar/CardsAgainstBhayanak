@@ -1,5 +1,11 @@
 # PostgreSQL storage and recovery
 
+> **2026-12-11 update:** production Postgres now uses an NFS bind at
+> `/srv/nas/Services/cardsagainstbhayanak/postgres`, with the container running
+> as `1000:100` and the data directory mode `0700`. The CIFS assessment and
+> cutover notes below are historical; the recovery and restore procedures still
+> apply.
+
 ## Requirements and deployed assessment (2026-10-16)
 
 PostgreSQL requires a single writer to its data directory, reliable file locking,
